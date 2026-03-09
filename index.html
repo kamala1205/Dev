@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 For You</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    min-height:100vh;
+    background:linear-gradient(145deg,#fff0f7 0%,#ffe4f0 50%,#ffd6eb 100%);
+    font-family:'Nunito',sans-serif;
+    overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .blob{position:fixed;border-radius:50%;filter:blur(50px);pointer-events:none;animation:floatBlob 6s ease-in-out infinite;}
+  @keyframes floatBlob{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-20px) scale(1.05);}}
+  @keyframes confettiFall{0%{top:-20px;opacity:1;transform:rotate(0deg) translateX(0);}100%{top:110vh;opacity:.5;transform:rotate(720deg) translateX(60px);}}
+  @keyframes floatHeartUp{0%{bottom:-10%;opacity:0;transform:scale(.5);}10%{opacity:1;}90%{opacity:.8;}100%{bottom:110%;opacity:0;transform:scale(1.3) translateX(15px);}}
+  @keyframes floatBalloon{0%{bottom:-20%;opacity:0;}5%{opacity:1;}100%{bottom:90%;opacity:1;}}
+  @keyframes popAnim{0%{transform:scale(1);opacity:1;}50%{transform:scale(2.2);opacity:.8;}100%{transform:scale(0);opacity:0;}}
+  @keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 8px 32px #ff4d8866;}50%{transform:scale(1.07);box-shadow:0 14px 50px #ff4d88aa;}}
+  @keyframes heartbeat{0%,100%{transform:scale(1);}25%{transform:scale(1.2);}50%{transform:scale(1);}75%{transform:scale(1.1);}}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(35px) scale(.95);}to{opacity:1;transform:translateY(0) scale(1);}}
+  @keyframes letterReveal{from{opacity:0;transform:scale(.7) rotate(-5deg);}to{opacity:1;transform:scale(1) rotate(0deg);}}
+  @keyframes shimmer{0%{background-position:-200% center;}100%{background-position:200% center;}}
+  @keyframes sparkle{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.3;transform:scale(.5);}}
+  @keyframes floatGently{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+  @keyframes wiggle{0%,100%{transform:translate(-50%,-50%) rotate(0deg);}25%{transform:translate(-50%,-50%) rotate(-8deg);}75%{transform:translate(-50%,-50%) rotate(8deg);}}
+
+  /* CARD */
+  .card{
+    background:rgba(255,255,255,.78);
+    backdrop-filter:blur(18px);
+    border-radius:32px;
+    padding:52px 44px 44px;
+    box-shadow:0 24px 80px #ff4d8822,0 2px 16px #ff4d8810;
+    border:1.5px solid rgba(255,180,210,.45);
+    max-width:460px;width:92%;
+    text-align:center;
+    animation:fadeIn .8s cubic-bezier(.23,1,.32,1) both;
+    position:relative;
+    z-index:10;
+  }
+  .card h1{font-family:'Dancing Script',cursive;font-size:2.6rem;color:#d62f6e;margin-bottom:10px;line-height:1.2;}
+  .card p{color:#b5456e;font-size:1.1rem;font-weight:600;line-height:1.7;margin-bottom:24px;}
+  .card .question{font-family:'Dancing Script',cursive;font-size:2rem;color:#ff4d88;margin-bottom:34px;font-weight:700;}
+  .big-emoji{font-size:3.5rem;margin-bottom:8px;display:block;animation:heartbeat 1.4s ease-in-out infinite;}
+
+  /* BUTTONS */
+  .yes-btn{
+    background:linear-gradient(135deg,#ff4d88,#ff0a54,#ff4d88);
+    background-size:200% auto;
+    color:#fff;border:none;
+    padding:18px 56px;border-radius:50px;
+    font-size:1.4rem;font-family:'Nunito',sans-serif;font-weight:800;
+    cursor:pointer;letter-spacing:1px;
+    animation:pulse 2s ease-in-out infinite, shimmer 2.5s linear infinite;
+    transition:transform .1s;
+  }
+  .yes-btn:active{transform:scale(.96);}
+
+  .no-btn{
+    background:#fff;color:#ff4d88;
+    border:2.5px solid #ffb3c6;
+    padding:14px 38px;border-radius:50px;
+    font-size:1.1rem;font-family:'Nunito',sans-serif;font-weight:800;
+    cursor:pointer;
+    box-shadow:0 4px 18px #ffb3c640;
+    position:fixed;z-index:500;
+    transform:translate(-50%,-50%);
+    transition:left .18s cubic-bezier(.23,1,.32,1),top .18s cubic-bezier(.23,1,.32,1);
+    animation:wiggle 2.5s ease-in-out infinite;
+  }
+
+  /* PHASES */
+  .phase{display:none;position:fixed;inset:0;align-items:center;justify-content:center;z-index:10;}
+  .phase.active{display:flex;}
+
+  /* BALLOON PHASE */
+  .balloon-hint{
+    background:rgba(255,255,255,.82);backdrop-filter:blur(14px);
+    border-radius:22px;padding:22px 36px;text-align:center;
+    border:1.5px solid #ffb3c670;
+    animation:fadeIn .6s both;
+  }
+  .balloon-hint h2{font-family:'Dancing Script',cursive;font-size:2rem;color:#d62f6e;}
+  .balloon-hint p{color:#b5456e;font-weight:700;margin-top:6px;}
+
+  .balloon{
+    position:fixed;font-size:4.5rem;
+    cursor:pointer;z-index:200;
+    animation:floatBalloon 3.5s ease-out forwards;
+    user-select:none;-webkit-user-select:none;
+    filter:drop-shadow(0 8px 18px #ff4d8877);
+    transition:transform .1s;
+  }
+  .balloon:active{transform:scale(.9);}
+  .balloon.popped{animation:popAnim .35s ease-out forwards!important;cursor:default;font-size:3.2rem;}
+
+  /* LETTER PHASE */
+  .letter-card{
+    background:linear-gradient(145deg,rgba(255,255,255,.93),rgba(255,228,240,.88));
+    backdrop-filter:blur(22px);
+    border-radius:30px;
+    padding:50px 42px;
+    box-shadow:0 32px 90px #ff4d8830,0 4px 24px #ff4d8815;
+    border:2px solid rgba(255,180,210,.55);
+    max-width:500px;width:92%;
+    text-align:center;
+    animation:letterReveal 1s cubic-bezier(.23,1,.32,1) both;
+    position:relative;overflow:hidden;
+    z-index:10;
+  }
+  .letter-card::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse at 65% 18%,rgba(255,77,136,.09) 0%,transparent 65%);
+    pointer-events:none;
+  }
+  .letter-card h2{font-family:'Dancing Script',cursive;font-size:3rem;color:#d62f6e;margin-bottom:6px;text-shadow:0 2px 14px #ff4d8828;}
+  .letter-card .divider{width:60px;height:3px;background:linear-gradient(90deg,transparent,#ff4d88,transparent);margin:18px auto 26px;border-radius:2px;}
+  .letter-card p{color:#c2365a;font-size:1.07rem;font-weight:600;line-height:1.9;margin-bottom:24px;}
+  .letter-quote{background:linear-gradient(135deg,#fff0f6,#ffd6e7);border-radius:18px;padding:18px 22px;border:1.5px solid #ffb3c660;margin-bottom:26px;}
+  .letter-quote p{font-family:'Dancing Script',cursive;font-size:1.55rem;color:#ff4d88;line-height:1.5;margin-bottom:0;}
+  .letter-hearts{font-size:2rem;letter-spacing:7px;animation:heartbeat 1.4s ease-in-out infinite;}
+  .letter-sign{margin-top:18px;color:#e06080;font-weight:800;font-size:.98rem;letter-spacing:.5px;}
+
+  /* CONFETTI / HEARTS */
+  .confetti-piece{position:fixed;top:-20px;border-radius:2px;pointer-events:none;animation:confettiFall linear forwards;}
+  .float-heart{position:fixed;pointer-events:none;animation:floatHeartUp ease-out forwards;opacity:0;}
+
+  /* SPARKLES */
+  .sparkle{position:absolute;animation:sparkle ease-in-out infinite;}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND BLOBS -->
+<div class="blob" style="width:320px;height:320px;left:-80px;top:-80px;background:#ff4d8814;animation-duration:7s;"></div>
+<div class="blob" style="width:200px;height:200px;right:-40px;top:30%;background:#ffd6e738;animation-duration:5s;animation-delay:.5s;"></div>
+<div class="blob" style="width:260px;height:260px;left:25%;bottom:-60px;background:#ffb3c625;animation-duration:8s;animation-delay:1s;"></div>
+<div class="blob" style="width:150px;height:150px;right:10%;bottom:12%;background:#ff0a5412;animation-duration:6s;animation-delay:1.5s;"></div>
+
+<!-- PHASE 1: QUESTION -->
+<div class="phase active" id="phase-question">
+  <div class="card">
+    <span class="big-emoji">💖</span>
+    <h1>Did you know...</h1>
+    <p>You make my world more beautiful<br>just by being in it 🌸</p>
+    <div class="question">Will you be my love today? 💕</div>
+    <span class="sparkle" style="top:18px;right:26px;font-size:1.2rem;animation-duration:1.5s;">✨</span>
+    <span class="sparkle" style="top:38px;left:20px;font-size:.9rem;animation-duration:2s;animation-delay:.3s;">⭐</span>
+    <span class="sparkle" style="bottom:60px;right:18px;font-size:1rem;animation-duration:1.8s;animation-delay:.6s;">💫</span>
+    <button class="yes-btn" onclick="handleYes()">Yes! 💝</button>
+  </div>
+</div>
+
+<!-- NO BUTTON (floats around) -->
+<button class="no-btn" id="no-btn" style="left:65%;top:70%;" onmouseenter="moveNo()" ontouchstart="moveNo()" onclick="moveNo()">No 🙈</button>
+
+<!-- PHASE 2: BALLOONS -->
+<div class="phase" id="phase-balloons">
+  <div class="balloon-hint">
+    <h2>Pop all the balloons! 🎈</h2>
+    <p id="balloon-count">6 left to pop</p>
+  </div>
+</div>
+
+<!-- PHASE 3: LETTER -->
+<div class="phase" id="phase-letter">
+  <div class="letter-card">
+    <span class="sparkle" style="top:20px;left:14px;font-size:1.1rem;animation-duration:1.6s;">✨</span>
+    <span class="sparkle" style="top:50px;right:14px;font-size:.9rem;animation-duration:2s;animation-delay:.3s;">💫</span>
+    <span class="sparkle" style="top:110px;left:10px;font-size:1rem;animation-duration:1.8s;animation-delay:.6s;">⭐</span>
+    <span class="sparkle" style="bottom:80px;right:12px;font-size:1.1rem;animation-duration:1.5s;animation-delay:.9s;">✨</span>
+    <span style="font-size:3rem;display:block;margin-bottom:4px;animation:heartbeat 1.2s ease-in-out infinite;">💌</span>
+    <h2>You Make My Day</h2>
+    <div class="divider"></div>
+    <p>
+      Every single moment with you feels like<br>
+      a page from the most beautiful love story 📖<br><br>
+      Your smile is my favorite thing in the world 🌸<br>
+      Your laugh is the sweetest music I know 🎵<br>
+      And your heart? It's the most precious thing<br>
+      I've ever had the joy of knowing. 💗
+    </p>
+    <div class="letter-quote">
+      <p>"You are my sunshine, my warmth,<br>my reason to smile every day." ☀️</p>
+    </div>
+    <div class="letter-hearts">💖💕💖</div>
+    <p class="letter-sign">— Always &amp; Forever yours 🌹</p>
+  </div>
+</div>
+
+<script>
+  const balloonEmojis = ["🎈","🎀","💗","🎊","💝","🌸"];
+  const balloonColors = ["#ff6b9d","#ff4d88","#ff85a1","#c9184a","#ff0a54","#ffb3c6"];
+  const balloonXPos = ["7%","22%","36%","51%","65%","80%"];
+  let poppedCount = 0;
+  const totalBalloons = 6;
+
+  function rnd(a,b){ return a + Math.random()*(b-a); }
+
+  function moveNo(){
+    const btn = document.getElementById('no-btn');
+    const mx = 15, my = 15;
+    btn.style.left = rnd(mx, 100-mx) + '%';
+    btn.style.top  = rnd(my, 100-my) + '%';
+  }
+
+  function handleYes(){
+    document.getElementById('no-btn').style.display='none';
+    spawnConfetti();
+    spawnHearts();
+    setTimeout(()=>{
+      switchPhase('phase-balloons');
+      spawnBalloons();
+    }, 1200);
+  }
+
+  function switchPhase(id){
+    document.querySelectorAll('.phase').forEach(p=>p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function spawnConfetti(){
+    for(let i=0;i<90;i++){
+      const el = document.createElement('div');
+      el.className='confetti-piece';
+      const size = rnd(8,18);
+      el.style.cssText=`
+        left:${rnd(0,100)}%;
+        width:${size}px;height:${size*.6}px;
+        background:${balloonColors[Math.floor(Math.random()*balloonColors.length)]};
+        animation-duration:${rnd(2.5,5)}s;
+        animation-delay:${rnd(0,1.5)}s;
+        transform:rotate(${rnd(0,360)}deg);
+        z-index:9998;
+      `;
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(), 7000);
+    }
+  }
+
+  function spawnHearts(){
+    for(let i=0;i<18;i++){
+      const el = document.createElement('div');
+      el.className='float-heart';
+      el.textContent='❤️';
+      el.style.cssText=`
+        left:${rnd(5,95)}%;
+        bottom:-10%;
+        font-size:${rnd(1.2,2.8)}rem;
+        animation-duration:${rnd(3,5)}s;
+        animation-delay:${rnd(0,2)}s;
+        z-index:9997;
+      `;
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(), 8000);
+    }
+  }
+
+  function spawnBalloons(){
+    const container = document.getElementById('phase-balloons');
+    balloonXPos.forEach((x,i)=>{
+      setTimeout(()=>{
+        const el = document.createElement('div');
+        el.className='balloon';
+        el.textContent = balloonEmojis[i];
+        el.style.cssText=`
+          left:${x};
+          bottom:-20%;
+          animation-duration:3.5s;
+          animation-delay:0s;
+          filter:drop-shadow(0 8px 18px ${balloonColors[i]}99);
+        `;
+        el.onclick=()=>popBalloon(el,i);
+        document.body.appendChild(el);
+      }, i*300);
+    });
+  }
+
+  function popBalloon(el, i){
+    if(el.classList.contains('popped')) return;
+    el.classList.add('popped');
+    el.textContent='💥';
+    el.onclick=null;
+    poppedCount++;
+    const left = totalBalloons - poppedCount;
+    document.getElementById('balloon-count').textContent = left > 0 ? `${left} left to pop` : 'Almost there... 💕';
+    spawnHearts();
+    setTimeout(()=>{
+      el.remove();
+      if(poppedCount >= totalBalloons){
+        setTimeout(()=>{
+          switchPhase('phase-letter');
+          spawnConfetti();
+          spawnHearts();
+        }, 600);
+      }
+    }, 400);
+  }
+</script>
+</body>
+</html>
